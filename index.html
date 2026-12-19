@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Served — Website design review</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Space+Grotesk:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0A0A;color:#ECECEC;font:400 16px/1.6 Inter,system-ui,sans-serif;padding:70px 28px}
+.wrap{max-width:1180px;margin:0 auto}
+.k{font:600 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:#888}
+h1{font:500 clamp(40px,6vw,72px)/1 "Cormorant Garamond",serif;margin:16px 0 14px}
+p.l{color:#9a9a9a;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+a.opt{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #232323;border-radius:6px;overflow:hidden;transition:.2s;background:#0E0E0E}
+a.opt:hover{border-color:var(--c);transform:translateY(-3px)}
+.sw{height:200px;display:flex;align-items:flex-end;padding:22px;background:#0A0A0A;position:relative;border-bottom:1px solid #1c1c1c}
+.sw::after{content:"";position:absolute;right:22px;top:22px;width:56px;height:56px;border-radius:50%;background:var(--c)}
+.sw span{font-size:44px;line-height:1}
+.meta{padding:22px}
+.meta h2{font:600 20px/1.2 Inter;margin-bottom:6px}
+.meta h2 i{font-style:normal;color:var(--c)}
+.meta p{color:#9a9a9a;font-size:14.5px}
+.chips{display:flex;gap:6px;margin-top:14px}
+.chips b{width:26px;height:26px;border-radius:50%;border:1px solid #333}
+.go{margin-top:18px;font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.foot{margin-top:50px;color:#666;font-size:13px}
+.foot a{color:#aaa}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="k">Well Served · NYC · Design review</p>
+  <h1>Three directions, one site.</h1>
+  <p class="l">Same content, structure and Mission Protocol across all three — each on flat black with a single accent. Pick a direction (or mix: e.g. A’s typography with C’s accent).</p>
+  <div class="grid">
+    <a class="opt" href="option-a-ember/index.html" style="--c:#E2733A">
+      <div class="sw"><span style="font-family:'Cormorant Garamond',serif">Well <i style="color:#E2733A">Served</i></span></div>
+      <div class="meta"><h2>A · <i>Ember</i></h2><p>Editorial serif, gentlemen’s-club warmth. Feels like a private dining room.</p>
+      <div class="chips"><b style="background:#0A0A0A"></b><b style="background:#EDE6DA"></b><b style="background:#E2733A"></b></div><div class="go">Open option A →</div></div>
+    </a>
+    <a class="opt" href="option-b-field/index.html" style="--c:#9FC45E">
+      <div class="sw"><span style="font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.03em">Well <i style="font-style:normal;color:#9FC45E">Served</i></span></div>
+      <div class="meta"><h2>B · <i>Field</i></h2><p>Briefing-document grid, mono labels, “standing orders.” Leans into service identity.</p>
+      <div class="chips"><b style="background:#0B0B0B"></b><b style="background:#E9ECE3"></b><b style="background:#9FC45E"></b></div><div class="go">Open option B →</div></div>
+    </a>
+    <a class="opt" href="option-c-harbor/index.html" style="--c:#2FB4C6">
+      <div class="sw"><span style="font-family:'Instrument Serif',serif">Well <i style="color:#7FD6E1">Served</i></span></div>
+      <div class="meta"><h2>C · <i>Harbor</i></h2><p>Modern luxury minimal — soft glow, rounded forms, the card as hero.</p>
+      <div class="chips"><b style="background:#090A0B"></b><b style="background:#EEF2F3"></b><b style="background:#2FB4C6"></b></div><div class="go">Open option C →</div></div>
+    </a>
+  </div>
+  <p class="foot">Prototype for internal review — not indexed. Research &amp; notes: <a href="https://github.com/krzemienski/wellserved-site#readme">README</a>.</p>
+</div>
+</body>
+</html>

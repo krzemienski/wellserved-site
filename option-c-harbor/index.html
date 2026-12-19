@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Served · Members club for released lone soldiers · NYC</title>
+<meta name="description" content="Well Served is a private members club in New York for released IDF lone soldiers — curated evenings, mentors, careers, confidential care and city-wide partner privileges.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090A0B; --bg-2:#101214; --bg-3:#15181B; --line:rgba(255,255,255,.08);
+  --ink:#EEF2F3; --ink-2:#9AA4A8; --ink-3:#5E676B;
+  --accent:#2FB4C6; --accent-2:#7FD6E1; --glow:rgba(47,180,198,.18); --accent-ink:#06191C;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Manrope,system-ui,sans-serif;
+  --max:1160px; --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:99;border-radius:99px}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent)}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em}
+h2{font:400 clamp(42px,5.6vw,72px)/1.02 var(--serif);margin:18px 0 20px}
+h2 em,h1 em{font-style:italic;color:var(--accent-2)}
+h3{font:600 20px/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:8px}
+.lede{font-size:18px;color:var(--ink-2);max-width:600px;font-weight:300}
+.center{text-align:center}.center .lede{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--sans);text-decoration:none;padding:16px 26px;border-radius:99px;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn.solid:hover{background:var(--accent-2)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-2)}
+section{padding:130px 0}
+.tbd{font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--glow);padding:4px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;vertical-align:middle}
+
+.proto-bar{background:var(--bg-3);color:var(--ink-2);text-align:center;font:500 12px/1 var(--sans);padding:10px;border-bottom:1px solid var(--line)}
+.proto-bar b{color:var(--accent)}
+header.nav{position:sticky;top:14px;z-index:50;margin-top:14px}
+header.nav .inner{max-width:var(--max);margin:0 auto;padding:0 28px}
+header.nav .pill{display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(16,18,20,.78);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 24px}
+.mark{font:400 24px/1 var(--serif);text-decoration:none}
+.mark em{color:var(--accent-2)}
+nav ul{list-style:none;display:flex;gap:26px}
+nav a{font:500 14px/1 var(--sans);text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{padding:120px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:1100px;height:700px;background:radial-gradient(closest-side,var(--glow),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;text-align:center}
+.hero h1{font:400 clamp(56px,9.5vw,132px)/.98 var(--serif);margin:28px auto 26px;max-width:1000px;letter-spacing:-.03em}
+.hero .lede{margin:0 auto}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero-card{margin:90px auto 0;max-width:460px;perspective:1200px}
+.member-card{aspect-ratio:1.586;border-radius:20px;padding:26px 28px;background:
+  radial-gradient(120% 140% at 100% 0%,rgba(47,180,198,.32),transparent 55%),
+  linear-gradient(160deg,#14191C,#0A0C0D 70%);border:1px solid rgba(127,214,225,.22);
+  box-shadow:0 50px 100px -40px rgba(47,180,198,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left;transform:rotateX(14deg) rotateZ(-3deg);transition:transform .6s}
+.member-card:hover{transform:rotateX(0) rotateZ(0)}
+.member-card .t{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2)}
+.member-card .ring{width:38px;height:38px;border-radius:50%;border:1px solid rgba(127,214,225,.5);display:grid;place-items:center;font:italic 400 18px/1 var(--serif);color:var(--accent-2)}
+.member-card .n{font:400 40px/1 var(--serif)}
+.member-card .n em{color:var(--accent-2)}
+.member-card .b{display:flex;justify-content:space-between;font:500 10.5px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.member-card .b b{display:block;color:var(--ink);font-weight:600}
+
+/* mission */
+.mission{background:var(--bg-2);border-radius:40px;margin:0 14px}
+.mission .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.mission .quote{font:italic 400 clamp(30px,3.6vw,46px)/1.2 var(--serif)}
+.mission .quote span{color:var(--accent-2)}
+.mission p.body{color:var(--ink-2);font-weight:300}
+.mission p.body+p.body{margin-top:16px}
+@media(max-width:860px){.mission .grid{grid-template-columns:1fr;gap:36px}}
+
+/* protocol */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:64px}
+.art{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:34px 34px 36px;display:grid;grid-template-columns:70px 1fr;gap:10px;transition:.25s}
+.art:hover{border-color:rgba(47,180,198,.45);background:var(--bg-3)}
+.art .num{font:italic 400 44px/1 var(--serif);color:var(--accent)}
+.art p{color:var(--ink-2);font-size:15.5px;font-weight:300}
+.art.wide{grid-column:1/-1;background:linear-gradient(120deg,rgba(47,180,198,.16),rgba(47,180,198,.03));border-color:rgba(47,180,198,.3)}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}.art{grid-template-columns:1fr}}
+
+/* benefits */
+.blist{margin-top:60px;border-top:1px solid var(--line)}
+.b-row{display:grid;grid-template-columns:80px 1.1fr 1.6fr 40px;gap:24px;align-items:center;padding:30px 6px;border-bottom:1px solid var(--line);transition:.2s}
+.b-row:hover{padding-left:16px;background:linear-gradient(90deg,var(--glow),transparent 60%)}
+.b-row .i{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--ink-3)}
+.b-row h3{font:400 32px/1.1 var(--serif);margin:0}
+.b-row p{color:var(--ink-2);font-weight:300;font-size:15.5px}
+.b-row .arr{color:var(--accent);font-size:20px;text-align:right}
+@media(max-width:760px){.b-row{grid-template-columns:1fr;gap:6px}.b-row .arr{display:none}}
+
+/* card section */
+.cardsec .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.feat li{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feat b{display:block;font-weight:600;margin-bottom:2px}
+.feat span{color:var(--ink-2);font-size:14px;font-weight:300}
+.cardsec .member-card{transform:rotateZ(4deg);max-width:470px;margin:0 auto}
+@media(max-width:860px){.cardsec .grid{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+
+/* events */
+.egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.e{border-radius:var(--r);border:1px solid var(--line);padding:26px;min-height:300px;display:flex;flex-direction:column;background:var(--bg-2)}
+.e .when{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.e h3{font:400 30px/1.05 var(--serif);margin:auto 0 10px;padding-top:40px}
+.e p{color:var(--ink-2);font-size:14.5px;font-weight:300}
+.e .cap{margin-top:16px;align-self:flex-start;font:600 11px/1 var(--sans);padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2)}
+.e.hl{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.e.hl .when,.e.hl p{color:var(--accent-ink)}
+.e.hl .cap{border-color:rgba(6,25,28,.3);color:var(--accent-ink)}
+@media(max-width:960px){.egrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.egrid{grid-template-columns:1fr}}
+
+/* join */
+.join .shell{background:var(--bg-2);border:1px solid var(--line);border-radius:36px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.steps{list-style:none;margin-top:28px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:18px;padding:16px 0}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);color:var(--accent-2);display:grid;place-items:center;font:italic 400 18px/1 var(--serif)}
+.steps b{display:block;font-weight:600}
+.steps p{color:var(--ink-2);font-size:15px;font-weight:300}
+label{display:block;font:600 12px/1 var(--sans);color:var(--ink-2);margin:16px 0 8px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:400 15.5px/1.4 var(--sans);padding:14px 16px}
+input:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px var(--glow)}
+form .btn{width:100%;justify-content:center;margin-top:24px}
+.note{font-size:12.5px;color:var(--ink-3);margin-top:14px}
+.ok{display:none;color:var(--accent-2);margin-top:14px;font-size:14px}
+@media(max-width:900px){.join .shell{grid-template-columns:1fr;padding:34px 24px}}
+
+/* partners */
+.partners .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.partners .p{padding:28px;border-radius:var(--r);border:1px solid var(--line)}
+.partners .p .ic{width:40px;height:40px;border-radius:12px;background:var(--glow);display:grid;place-items:center;color:var(--accent-2);font:italic 400 20px/1 var(--serif);margin-bottom:28px}
+.partners .p p{color:var(--ink-2);font-size:14.5px;font-weight:300}
+@media(max-width:900px){.partners .row{grid-template-columns:1fr 1fr}}
+
+.faq .list{max-width:820px;margin:50px auto 0}
+.faq details{border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:12px;background:var(--bg-2)}
+.faq summary{list-style:none;cursor:pointer;font:600 17px/1.4 var(--sans);display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--accent);font-weight:400;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--ink-2);margin-top:10px;font-weight:300}
+
+footer{padding:90px 0 50px;border-top:1px solid var(--line);text-align:center}
+footer .big{font:400 clamp(60px,11vw,150px)/.9 var(--serif);letter-spacing:-.03em}
+footer .big em{color:var(--accent-2)}
+footer .links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:36px 0 28px}
+footer a{text-decoration:none;color:var(--ink-2);font-size:14px}
+footer a:hover{color:var(--accent-2)}
+footer .fine{color:var(--ink-3);font-size:13px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-bar">Design option C · <b>“Harbor”</b> · Prototype for team review — <a href="../">all options</a></div>
+
+<header class="nav"><div class="inner"><div class="pill">
+  <a class="mark" href="#top">Well <em>Served</em></a>
+  <nav aria-label="Primary"><ul>
+    <li><a href="#mission">Mission</a></li><li><a href="#protocol">Protocol</a></li><li><a href="#membership">Membership</a></li><li><a href="#events">Events</a></li><li><a href="#partners">Partners</a></li>
+  </ul></nav>
+  <a class="btn solid" href="#apply">Apply</a>
+</div></div></header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Private members club · New York</span>
+    <h1>You served.<br>Now be <em>well served.</em></h1>
+    <p class="lede">A home base in New York for released IDF lone soldiers. Curated evenings, mentors who open doors, confidential care, and a city that knows your name.</p>
+    <div class="actions"><a class="btn solid" href="#apply">Request an invitation →</a><a class="btn ghost" href="#protocol">Read the Protocol</a></div>
+    <div class="hero-card">
+      <div class="member-card" role="img" aria-label="Illustration of the Well Served member card">
+        <div class="t"><span>Veteran Member</span><span class="ring">W</span></div>
+        <div class="n">Well <em>Served</em></div>
+        <div class="b"><div>Member<b>A. Levi</b></div><div>No.<b>0001</b></div><div>NYC<b>2026</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">Our mission</span>
+      <p class="quote" style="margin-top:24px">They served <span>without family beside them.</span> They shouldn’t come home that way.</p>
+    </div>
+    <div>
+      <p class="body">Lone soldiers leave everything familiar to serve Israel with no immediate family nearby. When service ends and they return to New York, the unit, the structure and the people who simply understood disappear overnight.</p>
+      <p class="body">Well Served rebuilds that circle — in the city they came home to. We bring members together around exceptional tables, pair them with mentors and employers who value what service taught, give them discreet access to mental health professionals, and partner with New York businesses who honor the card.</p>
+    </div>
+  </div>
+</section>
+
+<section class="protocol" id="protocol">
+  <div class="wrap">
+    <div class="center"><span class="kicker">The mission protocol</span><h2>Seven articles. <em>One table.</em></h2><p class="lede">Every member agrees to the Protocol. It’s short on purpose.</p></div>
+    <div class="pgrid">
+      <article class="art"><span class="num">i.</span><div><h3>No rank at the table</h3><p>Unit, role, years, combat or support — none of it sets your seat. Every honorably released lone soldier is an equal.</p></div></article>
+      <article class="art"><span class="num">ii.</span><div><h3>What’s said here, stays here</h3><p>Confidential by default. Members’ stories, health and status never leave the club.</p></div></article>
+      <article class="art"><span class="num">iii.</span><div><h3>Strength includes asking</h3><p>Using mental health support is standard operating procedure, never a last resort.</p></div></article>
+      <article class="art"><span class="num">iv.</span><div><h3>Show up</h3><p>Membership is presence, not a subscription. Answer the message. Come to the table.</p></div></article>
+      <article class="art"><span class="num">v.</span><div><h3>Lift the next one</h3><p>Every member is mentored — and in time, mentors those who come home after them.</p></div></article>
+      <article class="art"><span class="num">vi.</span><div><h3>Carry the name well</h3><p>The card opens doors across the city. Every member represents every other member.</p></div></article>
+      <article class="art wide"><span class="num">vii.</span><div><h3>No one eats alone</h3><p>Holidays, Shabbat, hard weeks. If a member has nowhere to be, the club makes sure they have somewhere to be.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="membership">
+  <div class="wrap">
+    <span class="kicker">Membership</span>
+    <h2>Everything the <em>card</em> carries.</h2>
+    <p class="lede">Six commitments — each one replacing something that disappeared the day you were released.</p>
+    <div class="blist">
+      <div class="b-row"><span class="i">01</span><h3>Curated evenings</h3><p>Private dinners, chef’s tables, rooftops and holiday meals across the city.</p><span class="arr">→</span></div>
+      <div class="b-row"><span class="i">02</span><h3>Confidential care</h3><p>Priority access to vetted, trauma-informed clinicians — Hebrew-speaking professionals available.</p><span class="arr">→</span></div>
+      <div class="b-row"><span class="i">03</span><h3>A mentor, by name</h3><p>1:1 pairing with leaders in finance, tech, media, real estate, medicine, security and the trades.</p><span class="arr">→</span></div>
+      <div class="b-row"><span class="i">04</span><h3>Careers</h3><p>A members-only job board and warm introductions to employers who value service.</p><span class="arr">→</span></div>
+      <div class="b-row"><span class="i">05</span><h3>City privileges</h3><p>Member pricing and perks at restaurants, gyms, barbers, tailors and shops.</p><span class="arr">→</span></div>
+      <div class="b-row"><span class="i">06</span><h3>The member card</h3><p>A numbered veteran member card — verified, presented in person.</p><span class="arr">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cardsec" id="card">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">The card</span>
+      <h2>Numbered. <em>Earned.</em></h2>
+      <p class="lede">Verified against release papers and handed over in person at your welcome dinner.</p>
+      <ul class="feat">
+        <li><b>Recognized</b><span>At partner venues across the five boroughs</span></li>
+        <li><b>Priority</b><span>First seats at limited events</span></li>
+        <li><b>Direct line</b><span>To the club’s care coordinator</span></li>
+        <li><b>Wallet pass <span class="tbd">Phase 2</span></b><span>Apple &amp; Google Wallet</span></li>
+      </ul>
+    </div>
+    <div class="member-card" role="img" aria-label="Illustration of the Well Served member card, back view">
+      <div class="t"><span>Member since 2026</span><span class="ring">W</span></div>
+      <div class="n" style="font-size:26px;line-height:1.25">“You served.<br><em>Now be well served.”</em></div>
+      <div class="b"><div>Card<b>WS-0001</b></div><div>Valid<b>Lifetime</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <span class="kicker">On the calendar</span>
+    <h2>Evenings worth <em>showing up</em> for.</h2>
+    <p class="lede">Sample programming — dates, venues and hosts to be confirmed. <span class="tbd">Placeholder</span></p>
+    <div class="egrid">
+      <article class="e hl"><span class="when">First Friday · Monthly</span><h3>The Long Table</h3><p>Shabbat dinner in a private room for members and one guest.</p><span class="cap">Members +1</span></article>
+      <article class="e"><span class="when">Quarterly</span><h3>Chef’s Counter</h3><p>Twelve seats, one partner kitchen, one unforgettable night.</p><span class="cap">12 seats</span></article>
+      <article class="e"><span class="when">Monthly</span><h3>Founders’ Breakfast</h3><p>Coffee with mentors and hiring partners. Leave with an intro.</p><span class="cap">Career</span></article>
+      <article class="e"><span class="when">Yom HaZikaron</span><h3>Remembrance</h3><p>An evening to remember the fallen, together with families.</p><span class="cap">Families welcome</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="apply">
+  <div class="wrap"><div class="shell">
+    <div>
+      <span class="kicker">Membership</span>
+      <h2>Request an <em>invitation.</em></h2>
+      <p class="lede">Open to released lone soldiers (<span lang="he">חייל בודד</span>) who completed IDF service honorably and live in the New York area.</p>
+      <ol class="steps">
+        <li><div><b>Apply</b><p>Five minutes — who you are and when you came home.</p></div></li>
+        <li><div><b>Verify</b><p>Lone-soldier status and release, confirmed confidentially.</p></div></li>
+        <li><div><b>Welcome dinner</b><p>Meet the founders and members.</p></div></li>
+        <li><div><b>Your card</b><p>Numbered card, mentor match, first invitation.</p></div></li>
+      </ol>
+      <p class="note">Dues model to be confirmed — intent is patron- and partner-underwritten membership. <span class="tbd">TBD</span></p>
+    </div>
+    <form id="applyForm" novalidate>
+      <label for="f-name">Full name</label><input id="f-name" autocomplete="name">
+      <label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email">
+      <label for="f-year">Year of release</label><select id="f-year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022 or earlier</option></select>
+      <label for="f-unit">Branch / unit (optional)</label><input id="f-unit">
+      <label for="f-need">What would help most right now?</label><select id="f-need"><option>Community &amp; events</option><option>A mentor</option><option>Work</option><option>Someone to talk to</option><option>All of it</option></select>
+      <button class="btn solid" type="submit">Submit request →</button>
+      <p class="ok" id="ok" role="status">Prototype only — nothing was sent. Intake connects at launch.</p>
+      <p class="note">Confidential. Never shared without your consent.</p>
+    </form>
+  </div></div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="center"><span class="kicker">Partners &amp; patrons</span><h2>Open a <em>door.</em></h2><p class="lede">The club runs on New Yorkers who want to say thank you in a way that actually matters.</p></div>
+    <div class="row">
+      <div class="p"><div class="ic">v</div><h3>Venues</h3><p>Offer member pricing and honor the card.</p></div>
+      <div class="p"><div class="ic">e</div><h3>Employers</h3><p>Post roles; meet candidates at Founders’ Breakfast.</p></div>
+      <div class="p"><div class="ic">c</div><h3>Clinicians</h3><p>Join the vetted, trauma-informed care network.</p></div>
+      <div class="p"><div class="ic">p</div><h3>Patrons</h3><p>Underwrite a dinner, a membership, or a year of care.</p></div>
+    </div>
+    <p class="center" style="margin-top:44px"><a class="btn ghost" href="mailto:hello@wellserved.nyc?subject=Partnership">Become a partner →</a> <span class="tbd">Email placeholder</span></p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="center"><span class="kicker">Questions</span><h2>Before you <em>ask.</em></h2></div>
+    <div class="list">
+      <details><summary>Who qualifies as a lone soldier?</summary><p>A soldier who served in the IDF without immediate family in Israel. Status and honorable release are verified confidentially.</p></details>
+      <details><summary>I live outside New York. Can I join?</summary><p>New York launches first. Join the list and we’ll reach out as we expand.</p></details>
+      <details><summary>Is the mental health support private?</summary><p>Yes. Care is delivered by independent licensed clinicians. The club coordinates access and never sees clinical details.</p></details>
+      <details><summary>Is this a nonprofit?</summary><p>Structure to be confirmed. <span class="tbd">TBD</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Well <em>Served</em></div>
+    <div class="links"><a href="https://www.instagram.com/wellservednyc/">Instagram</a><a href="mailto:hello@wellserved.nyc">hello@wellserved.nyc</a><a href="#protocol">Protocol</a><a href="#apply">Apply</a></div>
+    <p class="fine">© 2026 Well Served · A private club for released lone soldiers · New York</p>
+  </div>
+</footer>
+<script>
+document.getElementById('applyForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+</body>
+</html>

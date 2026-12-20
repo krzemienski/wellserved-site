@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230A0A0A%27/%3E%3Cpath%20d%3D%27M10.5%2027%2013%205%27%20stroke%3D%27%232FB4C6%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M13%206.2c4.6-1.4%207.8%201.6%2013.5%201.2-4.2%202.6-8%203.6-14.2%204.6z%27%20fill%3D%27%232FB4C6%27/%3E%3C/svg%3E">
 <title>Well Served · Members club for released lone soldiers · NYC</title>
 <meta name="description" content="Well Served is a private members club in New York for released IDF lone soldiers — curated evenings, mentors, careers, confidential care and city-wide partner privileges.">
 <meta name="robots" content="noindex">
@@ -161,6 +162,11 @@ footer .links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin
 footer a{text-decoration:none;color:var(--ink-2);font-size:14px}
 footer a:hover{color:var(--accent-2)}
 footer .fine{color:var(--ink-3);font-size:13px}
+.badge{display:block;--h:52px;height:var(--h);width:calc(var(--h) * 900 / 431);background:currentColor;-webkit-mask:url(../assets/badge-mask.png) center/contain no-repeat;mask:url(../assets/badge-mask.png) center/contain no-repeat}
+.mark{color:var(--ink);display:block}.mark .badge{--h:40px}
+.member-card .card-badge{--h:84px;color:var(--accent-2)}
+footer .badge{--h:clamp(110px,16vw,170px);color:var(--ink);margin:0 auto}
+.mission p.body.close{font:italic 400 24px/1.35 var(--serif);color:var(--accent-2)}
 </style>
 </head>
 <body>
@@ -168,7 +174,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
 <div class="proto-bar">Design option C · <b>“Harbor”</b> · Prototype for team review — <a href="../">all options</a></div>
 
 <header class="nav"><div class="inner"><div class="pill">
-  <a class="mark" href="#top">Well <em>Served</em></a>
+  <a class="mark" href="#top" aria-label="Well Served, back to top"><span class="badge" aria-hidden="true"></span></a>
   <nav aria-label="Primary"><ul>
     <li><a href="#mission">Mission</a></li><li><a href="#protocol">Protocol</a></li><li><a href="#membership">Membership</a></li><li><a href="#events">Events</a></li><li><a href="#partners">Partners</a></li>
   </ul></nav>
@@ -178,14 +184,14 @@ footer .fine{color:var(--ink-3);font-size:13px}
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="kicker">Private members club · New York</span>
+    <span class="kicker">The Lone Soldier Club · Est. 2026 · New York</span>
     <h1>You served.<br>Now be <em>well served.</em></h1>
-    <p class="lede">A home base in New York for released IDF lone soldiers. Curated evenings, mentors who open doors, confidential care, and a city that knows your name.</p>
-    <div class="actions"><a class="btn solid" href="#apply">Request an invitation →</a><a class="btn ghost" href="#protocol">Read the Protocol</a></div>
+    <p class="lede">Life after service. A home base in New York for those who served in the IDF, rooted in the lone soldier experience. Curated evenings, mentors who open doors, confidential care, and a city that knows your name.</p>
+    <div class="actions"><a class="btn solid" href="#apply">Apply for an invitation →</a><a class="btn ghost" href="#protocol">Read the Protocol</a></div>
     <div class="hero-card">
       <div class="member-card" role="img" aria-label="Illustration of the Well Served member card">
         <div class="t"><span>Veteran Member</span><span class="ring">W</span></div>
-        <div class="n">Well <em>Served</em></div>
+        <span class="badge card-badge" aria-hidden="true"></span>
         <div class="b"><div>Member<b>A. Levi</b></div><div>No.<b>0001</b></div><div>NYC<b>2026</b></div></div>
       </div>
     </div>
@@ -196,11 +202,13 @@ footer .fine{color:var(--ink-3);font-size:13px}
   <div class="wrap grid">
     <div>
       <span class="kicker">Our mission</span>
-      <p class="quote" style="margin-top:24px">They served <span>without family beside them.</span> They shouldn’t come home that way.</p>
+      <p class="quote" style="margin-top:24px">We hesitate when asked <span>if we’re veterans.</span></p>
     </div>
     <div>
-      <p class="body">Lone soldiers leave everything familiar to serve Israel with no immediate family nearby. When service ends and they return to New York, the unit, the structure and the people who simply understood disappear overnight.</p>
-      <p class="body">Well Served rebuilds that circle — in the city they came home to. We bring members together around exceptional tables, pair them with mentors and employers who value what service taught, give them discreet access to mental health professionals, and partner with New York businesses who honor the card.</p>
+      <p class="body">While our friends were starting college and building careers, many of us spent our formative years thousands of miles from home, away from our families, serving a country we call our second home. For those who served through war, the weight of those years became even greater.</p>
+      <p class="body">Then we came to New York City. We hesitate when asked if we’re veterans. Our service often goes unrecognized, and sometimes we feel the need to hide it. We arrive with years of life experience, yet find ourselves starting from scratch, socially and professionally.</p>
+      <p class="body">Well Served was born out of that disconnect: a members’ club built on shared experiences, genuine friendships, professional opportunities and the support we need to build our next chapter.</p>
+      <p class="body close">Because leaving Israel doesn’t mean we have to leave our past behind.</p>
     </div>
   </div>
 </section>
@@ -251,7 +259,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
     </div>
     <div class="member-card" role="img" aria-label="Illustration of the Well Served member card, back view">
       <div class="t"><span>Member since 2026</span><span class="ring">W</span></div>
-      <div class="n" style="font-size:26px;line-height:1.25">“You served.<br><em>Now be well served.”</em></div>
+      <div class="n" style="font-size:30px;line-height:1.2">Life after<br><em>service.</em></div>
       <div class="b"><div>Card<b>WS-0001</b></div><div>Valid<b>Lifetime</b></div></div>
     </div>
   </div>
@@ -307,7 +315,7 @@ footer .fine{color:var(--ink-3);font-size:13px}
       <div class="p"><div class="ic">c</div><h3>Clinicians</h3><p>Join the vetted, trauma-informed care network.</p></div>
       <div class="p"><div class="ic">p</div><h3>Patrons</h3><p>Underwrite a dinner, a membership, or a year of care.</p></div>
     </div>
-    <p class="center" style="margin-top:44px"><a class="btn ghost" href="mailto:hello@wellserved.nyc?subject=Partnership">Become a partner →</a> <span class="tbd">Email placeholder</span></p>
+    <p class="center" style="margin-top:44px"><a class="btn ghost" href="https://www.wellservednyc.com/contact">Become a partner →</a></p>
   </div>
 </section>
 
@@ -326,9 +334,9 @@ footer .fine{color:var(--ink-3);font-size:13px}
 
 <footer>
   <div class="wrap">
-    <div class="big">Well <em>Served</em></div>
-    <div class="links"><a href="https://www.instagram.com/wellservednyc/">Instagram</a><a href="mailto:hello@wellserved.nyc">hello@wellserved.nyc</a><a href="#protocol">Protocol</a><a href="#apply">Apply</a></div>
-    <p class="fine">© 2026 Well Served · A private club for released lone soldiers · New York</p>
+    <span class="badge" role="img" aria-label="Well Served, The Lone Soldier Club, est. 2026"></span>
+    <div class="links"><a href="https://www.instagram.com/wellservednyc/">Instagram</a><a href="https://www.wellservednyc.com">wellservednyc.com</a><a href="https://www.wellservednyc.com/contact">Contact</a><a href="#protocol">Protocol</a><a href="#apply">Apply</a></div>
+    <p class="fine">© 2026 Well Served · A private social club for those who served · Rooted in the lone soldier experience</p>
   </div>
 </footer>
 <script>

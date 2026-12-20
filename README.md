@@ -1,6 +1,6 @@
 # Well Served — website prototype
 
-Private members club in New York for released IDF lone soldiers. This repo holds a static website template (mission, Mission Protocol, membership, card, events, application, partners, FAQ) in **three design directions**, all on flat black with one accent.
+Private members club in New York for released IDF lone soldiers. This repo holds a static website template (mission, Mission Protocol, membership, card, events, application, partners, FAQ) in **three design directions**, all on flat black with one accent. All three use the club's real badge (`assets/badge-mask.png`, tinted per option with a CSS mask) and its own mission copy from wellservednyc.com.
 
 | Option | Accent | Personality | Path |
 |---|---|---|---|
@@ -9,12 +9,29 @@ Private members club in New York for released IDF lone soldiers. This repo holds
 | C · Harbor | `#2FB4C6` teal blue | Modern luxury minimal, card as hero | `option-c-harbor/` |
 
 ## Review links
-* GitHub Pages (once Pages is on, set Settings → Pages → Source: **GitHub Actions**): https://krzemienski.github.io/wellserved-site/
+* **Live (GitHub Pages):** https://krzemienski.github.io/wellserved-site/
 * Instant preview (works now):
   * Hub: https://raw.githack.com/krzemienski/wellserved-site/main/index.html
   * A: https://raw.githack.com/krzemienski/wellserved-site/main/option-a-ember/index.html
   * B: https://raw.githack.com/krzemienski/wellserved-site/main/option-b-field/index.html
   * C: https://raw.githack.com/krzemienski/wellserved-site/main/option-c-harbor/index.html
+
+## Current branding (reviewed 2026-12-20)
+Sources: [@wellservednyc](https://www.instagram.com/wellservednyc/) and the live Squarespace site at [wellservednyc.com](https://www.wellservednyc.com).
+
+| | Today |
+|---|---|
+| Mark | Oval badge: "Well Served" in italic script, pennant flag, "Est. 2026", "The Lone Soldier Club" |
+| Tagline | "Life after service." |
+| IG bio | "A private social club for those who served · Rooted in the lone soldier experience · Launching in NYC · Applications now open" |
+| Palette | Cream `#F5F1E7`, navy `#18243B`, steel blue `#809EAE` |
+| Type | Marcellus (headings), PT Serif (body), pill buttons |
+| Pillars | Community & Social Life · Career & Growth · Lifestyle & Support |
+
+**Kept in all three options:** the badge, "Life after service.", "The Lone Soldier Club · Est. 2026", the mission copy (verbatim), "Apply for an invitation" as the primary action, the pennant as the favicon.
+**Changed:** cream becomes flat black and navy/steel blue become one accent, per the brief. The Mission Protocol, benefits, card, events, application, partners and FAQ are new.
+
+`assets/badge-mask.png` is built from the alpha channel of the site's logo file. Ask for the vector original before print or card production.
 
 ## Similar organizations
 
@@ -32,8 +49,9 @@ Private members club in New York for released IDF lone soldiers. This repo holds
 
 ## Open decisions (marked `TBD` on the site)
 * Legal structure (501(c)(3) vs. club LLC plus a foundation) and the dues model
-* Contact email and domain
+* Eligibility: the site says "former IDF soldiers" but the badge says "The Lone Soldier Club". Lone soldiers only, or all who served?
+* Contact email. Templates link to wellservednyc.com/contact for now
 * Verification method for lone-soldier status
 * Real event dates and venues, launch partners, clinician network
 * Wallet pass (phase 2)
-* Brand assets from the current Instagram (logo and type) need to be dropped in. The templates use a text wordmark for now
+* Vector badge file (SVG/AI) and original photography

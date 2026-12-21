@@ -58,3 +58,8 @@
 .progress > div { height: 100%; background: var(--accent); }
 .qr-box { background: #fff; padding: 16px; width: 272px; height: 272px; margin: 20px auto 8px; }
 .qr-box svg { width: 240px; height: 240px; display: block; }
+@media (max-width: 859px) { .hide-phone { display: none; } }
+.md p, .md ul, .md ol { margin-top: 10px; }
+.md ul, .md ol { padding-left: 22px; }
+.md h3, .md h4, .md h5 { margin-top: 14px; font-size: 22px; }
+.md a { color: var(--accent); }

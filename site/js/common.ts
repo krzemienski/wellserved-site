@@ -5,10 +5,6 @@ import { api, NETWORK_ERROR, publicConfig, RATE_LIMIT_FORM, TURNSTILE_FAILED, ty
 export const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null;
 export const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll(sel)] as T[];
 
-export function esc(s: unknown): string {
-  return String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
-}
-
 /** Phone menu sheet + signed-in swap of the nav "Apply" button (§2.1). */
 export function initNav() {
   const btn = $<HTMLButtonElement>("#menu-btn");
@@ -60,7 +56,7 @@ async function swapNavForSession() {
   const apply = $<HTMLAnchorElement>("#nav-apply");
   if (apply && s.role === "member") {
     apply.textContent = "Member home";
-    apply.href = "/app";
+    apply.href = s.home ?? "/app";
   } else if (apply && s.home) {
     apply.textContent = s.role === "staff" ? "Staff" : "My application";
     apply.href = s.home;

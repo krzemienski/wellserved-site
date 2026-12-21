@@ -30,11 +30,22 @@ export function SessionGate({ children }: { children: ReactNode }) {
   useEffect(load, []);
   if (state.error)
     return (
-      <main id="main" className="shell-main state">
-        <p>{state.error}</p>
-        <button className="btn ghost" onClick={load}>Retry</button>
+      <main id="main" className="shell-main">
+        <div className="state" role="alert">
+          <a href="/" aria-label="Well Served home"><span className="badge" aria-hidden="true" style={{ color: "var(--ink)", marginBottom: 24 }} /></a>
+          <p>{state.error}</p>
+          <div className="row-actions">
+            <button className="btn ghost" type="button" onClick={load}>Retry</button>
+            <a className="btn ghost" href="/">Public site</a>
+          </div>
+        </div>
       </main>
     );
-  if (!state.s) return <main id="main" className="shell-main state" aria-busy="true"><p className="faint">Loading…</p></main>;
+  if (!state.s)
+    return (
+      <main id="main" className="shell-main">
+        <div className="state" aria-busy="true"><p className="muted">Loading…</p></div>
+      </main>
+    );
   return <Ctx.Provider value={state.s}>{children}</Ctx.Provider>;
 }

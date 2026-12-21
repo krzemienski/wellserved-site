@@ -602,3 +602,8 @@ footer.site ul {
 .toast[hidden] {
   display: none;
 }
+
+/* Headings receive focus programmatically on step/route changes for screen readers; no ring for that. */
+[tabindex="-1"]:focus {
+  outline: none;
+}

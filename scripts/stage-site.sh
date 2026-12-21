@@ -25,11 +25,12 @@ esac
 
 count=0
 while IFS= read -r -d '' f; do
-  perl -0pi -e "s/<html lang=\"en\" data-theme=\"[a-z]+\">/<html lang=\"en\" data-theme=\"$theme\">/; s#(<link rel=\"stylesheet\" data-theme-fonts href=\")[^\"]*#\${1}$fonts#" "$f"
+  # Values go through the environment: a font URL contains "@", which Perl would interpolate inside the program text.
+  THEME="$theme" FONTS="$fonts" perl -0pi -e 's/<html lang="en" data-theme="[a-z]+">/<html lang="en" data-theme="$ENV{THEME}">/; s#(<link rel="stylesheet" data-theme-fonts href=")[^"]*#$1$ENV{FONTS}#' "$f"
   count=$((count+1))
 done < <(find "$out" -name '*.html' -print0)
 
-csp="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.wellservednyc.com; connect-src 'self' https://*.clerk.accounts.dev https://clerk.wellservednyc.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob: https://img.clerk.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+csp="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.wellservednyc.com; connect-src 'self' https://*.clerk.accounts.dev https://clerk.wellservednyc.com https://challenges.cloudflare.com; frame-src 'self' blob: https://challenges.cloudflare.com; img-src 'self' data: blob: https://img.clerk.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 {
   echo "/*"
   [[ "$indexable" == "true" ]] || echo "  X-Robots-Tag: noindex, nofollow"

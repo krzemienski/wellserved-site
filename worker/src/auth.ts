@@ -101,10 +101,13 @@ export const STAFF_RAIL: Array<{ screen: string; path: string; roles: Role[] }> 
   { screen: "S27", path: "/admin/audit", roles: ["admin"] },
 ];
 
+/** Members land on S12 (§2.11; S13 was the landing screen until delivery step 3 shipped S12). Mirrors shared/client.ts MEMBER_HOME. */
+export const MEMBER_HOME = "/app";
+
 export function homeFor(roles: Role[]): string {
   const staff = STAFF_RAIL.find((s) => s.roles.some((r) => roles.includes(r)));
   if (staff) return staff.path;
-  if (roles.includes("member")) return "/app";
+  if (roles.includes("member")) return MEMBER_HOME;
   return "/status/";
 }
 

@@ -1,12 +1,15 @@
 import type { Env } from "../env";
+import { deleteStaleDrafts, expireInfoRequests, g6Check, purgeDecidedDocuments } from "./daily";
+import { buildExports, runDeletions } from "./account";
+import { sendReminders } from "./reminders";
 
 type Job = (env: Env) => Promise<Record<string, unknown>>;
 
 /** Cron dispatch on controller.cron (§3.8) [S4]. Jobs are registered by the delivery step that ships them. */
 export const CRON_JOBS: Record<string, { name: string; jobs: Job[] }> = {
-  "0 8 * * *": { name: "daily", jobs: [] },
-  "0 14 * * *": { name: "reminders", jobs: [] },
-  "*/15 * * * *": { name: "exports", jobs: [] },
+  "0 8 * * *": { name: "daily", jobs: [purgeDecidedDocuments, expireInfoRequests, deleteStaleDrafts, runDeletions, g6Check] },
+  "0 14 * * *": { name: "reminders", jobs: [sendReminders] },
+  "*/15 * * * *": { name: "exports", jobs: [buildExports] },
 };
 
 export async function runScheduled(cron: string, env: Env) {

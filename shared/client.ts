@@ -94,3 +94,6 @@ export const TURNSTILE_FAILED = "We couldn't confirm you're human. Refresh the p
 export function formatNy(iso: string, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) {
   return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", ...opts }).format(new Date(iso));
 }
+
+/** Where members land: S12 (§2.11; S13 was the landing screen until delivery step 3 shipped S12). Mirrors worker/src/auth.ts MEMBER_HOME. */
+export const MEMBER_HOME = "/app";

@@ -1,5 +1,6 @@
-import { $, esc, initNav } from "./common";
+import { $, initNav } from "./common";
 import { api } from "../../shared/client";
+import { html, render } from "../../shared/html";
 import { eventCard, type PublicEvent } from "./events-ui";
 
 initNav();
@@ -12,11 +13,9 @@ async function loadEvents() {
     box.closest("section")!.hidden = true;
     return;
   }
-  if (!res.data.events.length) {
-    box.innerHTML = `<p class="lede">New dates are posted first to members. Follow <a href="https://www.instagram.com/wellservednyc/">@wellservednyc</a> for announcements.</p>`;
-    return;
-  }
-  box.innerHTML = `<div class="events-list three">${res.data.events.map((e) => eventCard(e, { link: true })).join("")}</div>`;
+  if (!res.data.events.length)
+    return render(box, html`<p class="lede">New dates are posted first to members. Follow <a href="https://www.instagram.com/wellservednyc/">@wellservednyc</a> for announcements.</p>`);
+  render(box, html`<div class="events-list three">${res.data.events.map((e) => eventCard(e, { link: true }))}</div>`);
 }
 
 type Partner = { id: string; name: string; category: string | null; logoUrl: string | null };
@@ -24,13 +23,12 @@ async function loadPartners() {
   const res = await api<{ partners: Partner[] }>("partners?scope=public");
   if (!res.ok || !res.data.partners.length) return;
   const strip = $("#partner-strip")!;
-  strip.innerHTML = res.data.partners
-    .slice(0, 12)
-    .map(
-      (p) =>
-        `<li><a href="/partners/">${p.logoUrl ? `<img src="${esc(p.logoUrl)}" alt="${esc(p.name)}" width="72" height="36">` : esc(p.name)}</a></li>`,
-    )
-    .join("");
+  render(
+    strip,
+    html`${res.data.partners
+      .slice(0, 12)
+      .map((p) => html`<li><a href="/partners/">${p.logoUrl ? html`<img src="${p.logoUrl}" alt="${p.name}" width="72" height="36">` : p.name}</a></li>`)}`,
+  );
   strip.closest("section")!.hidden = false;
 }
 

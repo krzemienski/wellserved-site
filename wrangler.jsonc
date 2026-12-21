@@ -50,7 +50,9 @@
           "binding": "DB",
           "database_name": "wellserved-staging",
           "database_id": "1bb1b329-8e0e-4558-9fcc-280b252af670",
-          "migrations_dir": "migrations"
+          "migrations_dir": "migrations",
+          // `wrangler dev --env staging` talks to this real staging database (no local copy).
+          "remote": true
         }
       ],
       // R2 bucket `wellserved-staging-files` (binding FILES) — R2 is not enabled on the

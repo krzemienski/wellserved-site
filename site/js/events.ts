@@ -1,5 +1,6 @@
 import { $, $$, initNav } from "./common";
 import { api } from "../../shared/client";
+import { html, render } from "../../shared/html";
 import { eventCard, type PublicEvent } from "./events-ui";
 
 initNav();
@@ -9,42 +10,46 @@ let category = params.get("category") ?? "";
 let openId = params.get("event");
 let events: PublicEvent[] = [];
 
-const skeleton = () =>
-  `<div class="events-list two" aria-hidden="true">${'<div class="skeleton"></div>'.repeat(4)}</div>`;
+const skeleton = () => html`<div class="events-list two" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
 
-function render() {
+function show() {
   if (!events.length) {
-    box.innerHTML = category
-      ? `<p class="lede">Nothing in this category yet.</p><p style="margin-top:16px"><button class="btn ghost" type="button" id="show-all">Show all</button></p>`
-      : `<p class="lede">No public events right now. Members see the full calendar.</p>`;
+    render(
+      box,
+      category
+        ? html`<p class="lede">Nothing in this category yet.</p><p style="margin-top:16px"><button class="btn ghost" type="button" id="show-all">Show all</button></p>`
+        : html`<p class="lede">No public events right now. Members see the full calendar.</p>`,
+    );
     $("#show-all")?.addEventListener("click", () => setCategory(""));
     return;
   }
-  box.innerHTML = `<div class="events-list two">${events.map((e) => eventCard(e, { expanded: e.id === openId })).join("")}</div>`;
+  render(box, html`<div class="events-list two">${events.map((e) => eventCard(e, { expanded: e.id === openId }))}</div>`);
   $$<HTMLButtonElement>("button.expand", box).forEach((b) =>
     b.addEventListener("click", () => {
       const id = b.closest<HTMLElement>(".event-card")!.dataset.id!;
       openId = openId === id ? null : id;
-      render();
-      box.querySelector<HTMLButtonElement>(`[data-id="${id}"] button.expand`)?.focus();
+      show();
+      box.querySelector<HTMLButtonElement>(`[data-id="${CSS.escape(id)}"] button.expand`)?.focus();
     }),
   );
 }
 
+let first = true;
 async function load() {
   box.setAttribute("aria-busy", "true");
-  box.innerHTML = skeleton();
+  if (!first) render(box, skeleton()); // first paint already has the skeleton in the HTML (no layout shift)
+  first = false;
   const q = new URLSearchParams({ scope: "public" });
   if (category) q.set("category", category);
   const res = await api<{ events: PublicEvent[] }>(`events?${q}`);
   box.setAttribute("aria-busy", "false");
   if (!res.ok) {
-    box.innerHTML = `<p class="lede">The calendar didn't load. Refresh to try again.</p><p style="margin-top:16px"><button class="btn ghost" type="button" id="refresh">Refresh</button></p>`;
+    render(box, html`<p class="lede">The calendar didn't load. Refresh to try again.</p><p style="margin-top:16px"><button class="btn ghost" type="button" id="refresh">Refresh</button></p>`);
     $("#refresh")!.addEventListener("click", load);
     return;
   }
   events = res.data.events;
-  render();
+  show();
 }
 
 function setCategory(cat: string) {

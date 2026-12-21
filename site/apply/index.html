@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<!--@head-->
+<title>Apply — Well Served</title>
+<meta name="description" content="Apply for an invitation to Well Served.">
+<script type="module" src="/js/apply.ts"></script>
+</head>
+<body>
+<!--@nav-->
+<main id="main" class="apply">
+  <div class="apply-shell">
+    <nav class="apply-rail" aria-label="Application steps"><ol id="rail"><li aria-current="step">1. Account</li><li>2. About you</li><li>3. Service</li><li>4. Documents</li><li>5. Consent</li></ol></nav>
+    <div class="apply-col">
+      <div class="progress" role="progressbar" aria-label="Application progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress"><div style="width:20%"></div></div>
+      <p style="margin-top:8px"><button class="linkbtn" type="button" id="back" hidden>Back</button></p>
+      <div id="screen" aria-live="polite">
+        <p class="eyebrow step-label">Step 1 of 5 · Account</p><h1 tabindex="-1">Create your account</h1>
+        <p class="muted">We'll email you a 6-digit code. If you've started before, the same email picks up where you stopped.</p>
+        <form class="form" id="acct" novalidate style="margin-top:20px">
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field" id="code-field" hidden><label for="code">6-digit code</label><input id="code" name="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <p id="code-sent" role="status" class="muted" style="margin-top:12px"></p>
+          <div class="continue-bar"><button class="btn solid" type="submit" id="acct-btn">Send code</button></div>
+          <p class="form-error" role="alert"></p>
+        </form>
+        <p style="margin-top:16px">Already a member? <a href="/sign-in/">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+<!--@footer-->
+</body>
+</html>

@@ -4,6 +4,18 @@ import { api, setTokenGetter } from "./client";
 
 let clerkPromise: Promise<ClerkType> | null = null;
 
+/**
+ * clerk-js keeps a `__client_uat` cookie (optionally suffixed) on the site's domain: 0/absent when signed out, a timestamp
+ * when signed in. Pages that only *might* need Clerk check it first so signed-out visitors don't download the bundle.
+ */
+export const mayBeSignedIn = () => /(?:^|;\s*)__client_uat(?:_[^=]+)?=[1-9]\d*/.test(document.cookie);
+
+/** Whether sign-in is configured at all (tiny request; no Clerk bundle). */
+export async function authAvailable(): Promise<boolean> {
+  const cfg = await api<{ clerkPublishableKey: string | null }>("auth-config");
+  return cfg.ok && !!cfg.data.clerkPublishableKey;
+}
+
 export class AuthUnavailable extends Error {}
 
 export function getClerk(): Promise<ClerkType> {

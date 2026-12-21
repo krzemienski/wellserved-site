@@ -1,6 +1,6 @@
 import { $, emailOk, initNav } from "./common";
 import { api } from "../../shared/client";
-import { clerkMessage, finishEmailCode, getClerk, passkeySignIn, passkeysSupported, startEmailCode } from "../../shared/clerk";
+import { authAvailable, clerkMessage, finishEmailCode, getClerk, mayBeSignedIn, passkeySignIn, passkeysSupported, startEmailCode } from "../../shared/clerk";
 
 initNav();
 const emailForm = $<HTMLFormElement>("#email-step")!;
@@ -17,8 +17,8 @@ function busy(btn: HTMLButtonElement, on: boolean, label: string) {
 async function routeByRole() {
   const s = await api<{ signedIn: boolean; home?: string }>("session");
   const next = new URLSearchParams(location.search).get("next");
-  const safeNext = next && /^\/(app|admin)(\/|$|\?)/.test(next) ? next : null;
-  if (s.ok && s.data.signedIn) location.assign(safeNext ?? s.data.home ?? "/app");
+  const safeNext = next && /^\/(app|admin|status|apply)(\/|$|\?)/.test(next) && !next.startsWith("//") ? next : null;
+  if (s.ok && s.data.signedIn) location.assign(safeNext ?? s.data.home ?? "/");
   else codeErr.textContent = "Signed in, but we couldn't load your account. Refresh to try again.";
 }
 
@@ -39,7 +39,7 @@ async function send() {
     $<HTMLInputElement>("#code")!.focus();
   } catch (e) {
     const m = clerkMessage(e);
-    emailErr.innerHTML = "";
+    emailErr.replaceChildren();
     emailErr.append(m.text);
     if (m.code === "form_identifier_not_found") {
       const a = document.createElement("a");
@@ -100,9 +100,11 @@ if (passkeysSupported()) {
   });
 }
 
-// Already signed in → go home.
-void getClerk()
-  .then((c) => (c.isSignedIn ? routeByRole() : undefined))
-  .catch((e) => {
-    emailErr.textContent = clerkMessage(e).text;
-  });
+// Already signed in → go home. Signed-out visitors don't download Clerk until they ask for a code.
+if (mayBeSignedIn())
+  void getClerk()
+    .then((c) => (c.isSignedIn ? routeByRole() : undefined))
+    .catch((e) => {
+      emailErr.textContent = clerkMessage(e).text;
+    });
+else void authAvailable().then((ok) => (ok ? undefined : (emailErr.textContent = "Sign-in isn't available right now.")));

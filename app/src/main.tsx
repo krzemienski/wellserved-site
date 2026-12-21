@@ -20,3 +20,7 @@ createRoot(document.getElementById("root")!).render(
     </SessionGate>
   </StrictMode>,
 );
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(() => {});
+}

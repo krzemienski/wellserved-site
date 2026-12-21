@@ -9,6 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "esModuleInterop": true,
     "types": ["vite/client"]
   },
   "include": ["app/src/**/*.ts", "app/src/**/*.tsx", "site/js/**/*.ts", "shared/**/*.ts"]

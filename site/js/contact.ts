@@ -1,5 +1,6 @@
 import { $, emailOk, initNav, mountTurnstile, validateOnBlur, wireForm } from "./common";
 import { api } from "../../shared/client";
+import { html, render } from "../../shared/html";
 
 initNav();
 const form = $<HTMLFormElement>("#contact-form")!;
@@ -22,7 +23,7 @@ void mountTurnstile($("#ts")!).then((turnstile) =>
     },
     submit: (v, token) => api("contact", { body: { ...v, turnstileToken: token } }),
     onSuccess: (d) => {
-      $("#contact-box")!.innerHTML = `<p class="form-success" role="status" tabindex="-1">Thanks. We reply within ${d.replyBusinessDays ?? 3} business days.</p>`;
+      render($("#contact-box")!, html`<p class="form-success" role="status" tabindex="-1">Thanks. We reply within ${d.replyBusinessDays ?? 3} business days.</p>`);
       $<HTMLElement>("#contact-box .form-success")!.focus();
     },
   }),

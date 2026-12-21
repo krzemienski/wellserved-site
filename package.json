@@ -12,8 +12,8 @@
   "dependencies": {
     "@clerk/backend": "3.41.0",
     "@clerk/clerk-js": "6.50.6",
+    "fflate": "0.8.4",
     "hono": "5.0.4",
-    "marked": "18.4.2",
     "qrcode-generator": "2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",

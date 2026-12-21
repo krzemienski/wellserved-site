@@ -1,36 +1,34 @@
-import { $, $$, emailOk, esc, initNav, mountTurnstile, wireForm } from "./common";
+import { $, $$, emailOk, initNav, mountTurnstile, wireForm } from "./common";
 import { api } from "../../shared/client";
+import { html, render } from "../../shared/html";
 
 initNav();
 
 type Partner = { id: string; name: string; type: string; category: string | null; neighborhood: string | null; logoUrl: string | null };
 async function loadList() {
-  const box = $("#partner-list")!;
-  box.innerHTML = `<div aria-hidden="true" style="display:grid;gap:8px;margin-top:20px">${'<div class="skeleton row"></div>'.repeat(4)}</div>`;
+  const box = $("#partner-list")!; // skeleton rows are in the static HTML so first paint has the final layout
   const res = await api<{ partners: Partner[] }>("partners?scope=public");
   box.setAttribute("aria-busy", "false");
   if (!res.ok) {
     $("#current")!.hidden = true; // §2.5: list hidden; the inquiry form still works
     return;
   }
-  if (!res.data.partners.length) {
-    box.innerHTML = `<p class="lede" style="margin-top:12px">Our first partners are signing on now.</p>`;
-    return;
-  }
-  box.innerHTML = `<ul class="partner-rows">${res.data.partners
-    .map(
+  if (!res.data.partners.length) return render(box, html`<p class="lede" style="margin-top:12px">Our first partners are signing on now.</p>`);
+  render(
+    box,
+    html`<ul class="partner-rows">${res.data.partners.map(
       (p) =>
-        `<li><b>${p.logoUrl ? `<img src="${esc(p.logoUrl)}" alt="" height="28" style="vertical-align:middle;margin-right:10px">` : ""}${esc(p.name)}</b><span>${esc(
-          [p.category ?? p.type, p.neighborhood].filter(Boolean).join(" · "),
-        )}</span></li>`,
-    )
-    .join("")}</ul>`;
+        html`<li><b>${p.logoUrl ? html`<img src="${p.logoUrl}" alt="" height="28" style="vertical-align:middle;margin-right:10px">` : ""}${p.name}</b><span>${[p.category ?? p.type, p.neighborhood]
+          .filter(Boolean)
+          .join(" · ")}</span></li>`,
+    )}</ul>`,
+  );
 }
 
 const form = $<HTMLFormElement>("#inquiry-form")!;
 $$<HTMLButtonElement>(".type-cards button").forEach((b) =>
   b.addEventListener("click", () => {
-    ($<HTMLSelectElement>("#type")!).value = b.dataset.type!;
+    $<HTMLSelectElement>("#type")!.value = b.dataset.type!;
     $("#inquiry")!.scrollIntoView();
     $<HTMLInputElement>("#org")!.focus({ preventScroll: true });
   }),
@@ -52,8 +50,9 @@ void mountTurnstile($("#ts")!).then((turnstile) =>
     },
     submit: (v, token) => api("partner-inquiries", { body: { ...v, turnstileToken: token } }),
     onSuccess: (d) => {
-      $("#inquiry-box")!.innerHTML = `<p class="form-success" role="status" tabindex="-1">Thank you. The partnerships team replies within ${d.replyBusinessDays ?? 3} business days.</p>`;
-      $<HTMLElement>("#inquiry-box .form-success")!.focus();
+      const box = $("#inquiry-box")!;
+      render(box, html`<p class="form-success" role="status" tabindex="-1">Thank you. The partnerships team replies within ${d.replyBusinessDays ?? 3} business days.</p>`);
+      $<HTMLElement>(".form-success", box)!.focus();
     },
   }),
 );

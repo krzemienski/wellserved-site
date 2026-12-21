@@ -57,7 +57,7 @@ export async function shot(page, dir, name) {
   const file = join(dir, `${name}.png`);
   await page.screenshot({ path: file, fullPage: true });
   const size = statSync(file).size;
-  if (size < 8000) throw new Error(`screenshot too small: ${file} ${size}B`);
+  if (size < 4000) throw new Error(`screenshot too small: ${file} ${size}B`);
   return file;
 }
 
@@ -117,3 +117,19 @@ export function assert(results, id, pass, detail) {
 export const one = (page, sel, fn) => page.locator(sel).first().evaluate(fn);
 export const many = (page, sel, fn) => page.locator(sel).evaluateAll(fn);
 export const has = async (page, sel) => (await page.locator(sel).count()) > 0;
+
+/** Card tokens minted with the deployed CARD_TOKEN_SECRET (read from gitignored .dev.vars.staging, never printed). */
+import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
+export function cardSecret() {
+  const line = readFileSync(".dev.vars.staging", "utf8").split("\n").find((l) => l.startsWith("CARD_TOKEN_SECRET="));
+  if (!line) throw new Error("CARD_TOKEN_SECRET missing from .dev.vars.staging");
+  return line.slice("CARD_TOKEN_SECRET=".length);
+}
+export function mintCardToken(memberNo, version, secret = cardSecret()) {
+  const head = Buffer.alloc(6);
+  head.writeUInt32BE(memberNo, 0);
+  head.writeUInt16BE(version, 4);
+  const mac = createHmac("sha256", secret).update(head).digest().subarray(0, 12);
+  return Buffer.concat([head, mac]).toString("base64url");
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<!--@head-->
+<title>Events — Well Served</title>
+<meta name="description" content="Upcoming public Well Served events in New York.">
+<script type="module" src="/js/events.ts"></script>
+</head>
+<body>
+<!--@nav-->
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Events</p>
+  <h1>On the calendar.</h1>
+  <div class="chips" role="group" aria-label="Filter events" id="filters" style="margin-top:20px">
+    <button type="button" data-cat="" aria-pressed="true">All</button>
+    <button type="button" data-cat="dinners" aria-pressed="false">Dinners</button>
+    <button type="button" data-cat="career" aria-pressed="false">Career</button>
+    <button type="button" data-cat="remembrance" aria-pressed="false">Remembrance</button>
+    <button type="button" data-cat="community" aria-pressed="false">Community</button>
+  </div>
+</div></section>
+<section style="border-top:0;padding-top:0"><div class="wrap">
+  <div id="events" aria-live="polite" aria-busy="true"></div>
+  <p class="faint" style="margin-top:24px">Members RSVP from their member home.</p>
+</div></section>
+</main>
+<!--@footer-->
+</body>
+</html>

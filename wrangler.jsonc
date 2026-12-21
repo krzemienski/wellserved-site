@@ -1,10 +1,89 @@
 {
-  // Static review site served as Cloudflare Workers static assets.
-  // scripts/stage-site.sh builds ./dist (public files only, including _headers).
+  // Well Served — one Worker: static assets (./dist) + Hono API (worker/src) + cron triggers.
+  // Top level = production Worker `wellserved`. It is NOT deployed from the build branch;
+  // its D1/R2 bindings are added at launch (see DEVIATIONS.md, §3.1).
+  // `--env staging` = Worker `wellserved-staging` with its own D1 and R2 (fully separate).
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wellserved",
+  "main": "worker/src/index.ts",
   "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "observability": { "enabled": true },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/v/*", "/media/*", "/r/*", "/app/*", "/admin/*"]
+  },
+  "vars": {
+    "SITE_DOMAIN": "wellservednyc.com",
+    "THEME_NAME": "ember",
+    "SEO_INDEXABLE": false,
+    "EMAIL_FROM": "Well Served <club@wellservednyc.com>",
+    "EMAIL_REPLY_TO": "club@wellservednyc.com",
+    "EMAIL_RECIPIENT_ALLOW": "",
+    "TURNSTILE_SITE_KEY": "",
+    "UPLOAD_TYPES": "application/pdf,image/jpeg,image/png,image/heic",
+    "UPLOAD_MAX_BYTES": 10485760,
+    "UPLOAD_RESUME_MAX_BYTES": 5242880,
+    "UPLOAD_LOGO_MAX_BYTES": 512000,
+    "CARD_NUMBER_PREFIX": "WS-",
+    "CARD_NUMBER_PADDING": 4,
+    "CARD_VERIFY_DISPLAY": "first_name_last_initial",
+    "CARD_QR_SIZE_PX": 240,
+    "WALLET_ENABLED": false,
+    "DUES_ENABLED": false,
+    "EVENTS_TIMEZONE": "America/New_York",
+    "CALENDAR_BUSINESS_DAYS": "1,2,3,4,5",
+    "CARE_NOTE_MAX_CHARS": 500,
+    "RATE_PUBLIC_FORMS_PER_HOUR": 5,
+    "RATE_VERIFY_PER_MINUTE": 30
+  },
+  "triggers": { "crons": ["0 8 * * *", "0 14 * * *", "*/15 * * * *"] },
+  "env": {
+    "staging": {
+      "name": "wellserved-staging",
+      "workers_dev": true,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "wellserved-staging",
+          "database_id": "1bb1b329-8e0e-4558-9fcc-280b252af670",
+          "migrations_dir": "migrations"
+        }
+      ],
+      // R2 bucket `wellserved-staging-files` (binding FILES) — R2 is not enabled on the
+      // Cloudflare account yet (API code 10042). NEEDS-YOU in PROGRESS.md; uncomment after
+      // `npx wrangler r2 bucket create wellserved-staging-files`.
+      // "r2_buckets": [{ "binding": "FILES", "bucket_name": "wellserved-staging-files" }],
+      "vars": {
+        "SITE_DOMAIN": "wellserved-staging.krzemienski.workers.dev",
+        "THEME_NAME": "ember",
+        "SEO_INDEXABLE": false,
+        "EMAIL_FROM": "Well Served <club@wellservednyc.com>",
+        "EMAIL_REPLY_TO": "club@wellservednyc.com",
+        // Staging sends only to Clerk test addresses (+clerk_test subaddress).
+        "EMAIL_RECIPIENT_ALLOW": "\\+clerk_test(_[A-Za-z0-9]+)?@example\\.com$",
+        // Cloudflare's documented always-pass test site key until a real widget exists (DEVIATIONS.md).
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "UPLOAD_TYPES": "application/pdf,image/jpeg,image/png,image/heic",
+        "UPLOAD_MAX_BYTES": 10485760,
+        "UPLOAD_RESUME_MAX_BYTES": 5242880,
+        "UPLOAD_LOGO_MAX_BYTES": 512000,
+        "CARD_NUMBER_PREFIX": "WS-",
+        "CARD_NUMBER_PADDING": 4,
+        "CARD_VERIFY_DISPLAY": "first_name_last_initial",
+        "CARD_QR_SIZE_PX": 240,
+        "WALLET_ENABLED": false,
+        "DUES_ENABLED": false,
+        "EVENTS_TIMEZONE": "America/New_York",
+        "CALENDAR_BUSINESS_DAYS": "1,2,3,4,5",
+        "CARE_NOTE_MAX_CHARS": 500,
+        "RATE_PUBLIC_FORMS_PER_HOUR": 5,
+        "RATE_VERIFY_PER_MINUTE": 30
+      },
+      "triggers": { "crons": ["0 8 * * *", "0 14 * * *", "*/15 * * * *"] }
+    }
   }
 }

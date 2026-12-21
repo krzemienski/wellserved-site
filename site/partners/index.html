@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<!--@head-->
+<title>Partners and patrons — Well Served</title>
+<meta name="description" content="Venues, employers, clinicians, patrons and mentors who open doors for Well Served members.">
+<script type="module" src="/js/partners.ts"></script>
+</head>
+<body>
+<!--@nav-->
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Partners &amp; patrons</p>
+  <h1>Open a door.</h1>
+  <p class="lede">The club runs on the people and businesses of New York who want to say thank you in a way that matters.</p>
+  <div class="type-cards">
+    <button type="button" data-type="venue"><h3>Venues</h3><p>Restaurants, gyms, barbers and shops: offer member pricing and honor the card.</p></button>
+    <button type="button" data-type="employer"><h3>Employers</h3><p>Post roles to members and meet candidates through warm introductions.</p></button>
+    <button type="button" data-type="clinician"><h3>Clinicians</h3><p>Join the vetted referral network; trauma-informed and Hebrew-speaking especially welcome.</p></button>
+    <button type="button" data-type="patron"><h3>Patrons</h3><p>Underwrite a dinner, a membership, or a year of care.</p></button>
+    <button type="button" data-type="mentor"><h3>Mentors</h3><p>Give a member an hour a month and a door they couldn't open alone.</p></button>
+  </div>
+</div></section>
+<section id="current"><div class="wrap">
+  <h2>Current partners</h2>
+  <div id="partner-list" aria-live="polite" aria-busy="true"></div>
+</div></section>
+<section id="inquiry"><div class="wrap">
+  <h2>Become a partner</h2>
+  <div id="inquiry-box">
+  <form class="form" id="inquiry-form" novalidate>
+    <div class="cols">
+      <div class="field"><label for="org">Organization name</label><input id="org" name="org" autocomplete="organization" required maxlength="120"></div>
+      <div class="field"><label for="contactName">Contact name</label><input id="contactName" name="contactName" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+12125550123"></div>
+      <div class="field"><label for="type">Type</label>
+        <select id="type" name="type" required>
+          <option value="">Choose one</option><option value="venue">Venue</option><option value="employer">Employer</option><option value="clinician">Clinician</option><option value="patron">Patron</option><option value="mentor">Mentor</option>
+        </select></div>
+      <div class="field" style="grid-column:1/-1"><label for="message">Message</label><textarea id="message" name="message" maxlength="1000"></textarea><p class="hint">Up to 1,000 characters.</p></div>
+    </div>
+    <div class="ts-box" id="ts"></div>
+    <button class="btn solid block" type="submit" style="margin-top:20px">Send</button>
+    <p class="form-error" role="alert"></p>
+  </form>
+  </div>
+</div></section>
+</main>
+<!--@footer-->
+</body>
+</html>

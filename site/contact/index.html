@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="ember">
+<head>
+<!--@head-->
+<title>Contact — Well Served</title>
+<meta name="description" content="Reach the Well Served club.">
+<script type="module" src="/js/contact.ts"></script>
+</head>
+<body>
+<!--@nav-->
+<main id="main">
+<section class="page-head"><div class="wrap narrow">
+  <p class="eyebrow">Contact</p>
+  <h1>Write to the club.</h1>
+</div></section>
+<section style="border-top:0;padding-top:0"><div class="wrap narrow">
+  <div class="notice" role="note">
+    <p>If you're in crisis, call or text <a href="tel:988" style="color:var(--accent);font-weight:600;display:inline-flex;min-height:44px;align-items:center">988</a> now. This form is not monitored around the clock.</p>
+  </div>
+  <div id="contact-box" style="margin-top:24px">
+  <form class="form" id="contact-form" novalidate>
+    <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="topic">Topic</label>
+      <select id="topic" name="topic" required>
+        <option>General</option><option>Press</option><option>Membership</option><option>Partnerships</option><option>Other</option>
+      </select></div>
+    <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="2000"></textarea><p class="hint">Up to 2,000 characters.</p></div>
+    <div class="ts-box" id="ts"></div>
+    <button class="btn solid block" type="submit" style="margin-top:20px">Send</button>
+    <p class="form-error" role="alert"></p>
+  </form>
+  </div>
+</div></section>
+</main>
+<!--@footer-->
+</body>
+</html>

@@ -7,6 +7,7 @@ rm -rf "$out"
 mkdir -p "$out"
 cp "$root/index.html" "$root/_headers" "$out/"
 cp -R "$root/assets" "$out/assets"
+cp -R "$root/prd" "$out/prd"
 for d in "$root"/option-*/; do
   cp -R "$d" "$out/$(basename "$d")"
 done

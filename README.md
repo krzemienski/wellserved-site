@@ -11,6 +11,7 @@ Private members club in New York for released IDF lone soldiers. This repo holds
 ## Review links
 * **Live (GitHub Pages):** https://krzemienski.github.io/wellserved-site/
 * **Live (Cloudflare):** https://wellserved.krzemienski.workers.dev/ (deploy: `scripts/deploy-cloudflare.sh`, config in `wrangler.jsonc`)
+* **PRD page:** `/prd/` on both hosts, generated from `PRD.md` with `python3 scripts/build-prd-page.py PRD.md assets/badge-mask.png prd/index.html` (needs `pip install markdown`); re-run it after editing `PRD.md`
 * Instant preview (works now):
   * Hub: https://raw.githack.com/krzemienski/wellserved-site/main/index.html
   * A: https://raw.githack.com/krzemienski/wellserved-site/main/option-a-ember/index.html
